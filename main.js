@@ -191,6 +191,48 @@ form.addEventListener('submit', async e => {
   }
 });
 
+// ——— BOOKING MODAL ———
+const bookingModal = document.getElementById('bookingModal');
+if (bookingModal) {
+  const bookingModalClose = document.getElementById('bookingModalClose');
+  const bookingWidgetHost = document.getElementById('lodgify-booking-widget');
+
+  // The Lodgify widget's script needs to run while its container is actually
+  // visible/painted, or its date-picker and guest-counter never attach. So it's
+  // kept inert in a <template> and only cloned into the live DOM here, the first
+  // time the modal opens (mirrors the gallery lightbox's lazy buildOverlay()).
+  function mountBookingWidget() {
+    const template = document.getElementById('lodgifyBookingWidgetTemplate');
+    if (!template || !bookingWidgetHost) return;
+    bookingWidgetHost.appendChild(template.content.cloneNode(true));
+    bookingWidgetHost.classList.add('has-widget');
+    template.remove();
+  }
+
+  function openBookingModal() {
+    bookingModal.classList.add('open');
+    document.body.classList.add('booking-modal-open');
+    mountBookingWidget();
+  }
+  function closeBookingModal() {
+    bookingModal.classList.remove('open');
+    document.body.classList.remove('booking-modal-open');
+    if (window.location.hash === '#booking') {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }
+
+  document.querySelectorAll('.js-open-booking').forEach(btn => {
+    btn.addEventListener('click', openBookingModal);
+  });
+  bookingModalClose.addEventListener('click', closeBookingModal);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && bookingModal.classList.contains('open')) closeBookingModal();
+  });
+
+  if (window.location.hash === '#booking') openBookingModal();
+}
+
 // ——— GALLERY LIGHTBOX ———
 const PHOTOS = [
   { src: 'photos/willa%20maciej%C3%B3wka%20zakopane%20dom%20fasada%201.webp', alt: 'Willa Maciejówka — traditional Zakopane villa exterior', altPl: 'Willa Maciejówka — tradycyjna willa w Zakopanem', room: 'exterior' },

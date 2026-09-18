@@ -23,7 +23,6 @@
 <meta name="twitter:image" content="https://willamaciejowka.netlify.app/hero-villa-desktop.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://client58297.idobooking.com">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
@@ -31,7 +30,6 @@
 <link rel="preload" as="image" href="hero-villa-desktop.webp"
       imagesrcset="hero-villa-mobile.webp 900w, hero-villa-desktop.webp 2000w"
       imagesizes="100vw" fetchpriority="high">
-<script defer src="https://client58297.idobooking.com/widget/script/loadScriptsForOwnPage?1779204403"></script>
 <script defer src="https://kit.fontawesome.com/2c0654d9c2.js" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -192,7 +190,7 @@
         </ul>
       </div>
 
-      <button type="button" class="nav-cta" onclick="generateWidgetIdoSellBooking(this)">Book Now</button>
+      <button type="button" class="nav-cta js-open-booking">Book Now</button>
     </div>
 
     <!-- hamburger (mobile only) -->
@@ -211,7 +209,7 @@
       <li><a href="#reviews">Reviews</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <button type="button" class="btn btn-red" style="width:100%;justify-content:center;" onclick="generateWidgetIdoSellBooking(this)">Book Now →</button>
+    <button type="button" class="btn btn-red js-open-booking" style="width:100%;justify-content:center;">Book Now →</button>
   </div>
 </header>
 
@@ -222,10 +220,10 @@
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-inner">
     <h1>Welcome<br><span class="accent">home.</span></h1>
-    <p class="lede">Discover a century-old villa in the heart of Zakopane — steps from Krupówki, in a peaceful residential street. Perfect for families and groups of friends.</p>
+    <p class="lede">Discover a century-old villa in the heart of Zakopane, just few steps from Krupówki, in a peaceful residential street. Perfect for families and groups of friends.</p>
     <div class="hero-bottom">
       <div class="hero-actions">
-        <button type="button" class="btn btn-red" onclick="generateWidgetIdoSellBooking(this)">Book Now <span class="arrow">→</span></button>
+        <button type="button" class="btn btn-red js-open-booking">Book Now <span class="arrow">→</span></button>
         <a href="#gallery" class="btn" style="color:var(--linen);border-color:rgba(245,239,221,0.45);">View the House</a>
       </div>
       <div class="hero-meta">
@@ -257,7 +255,7 @@
       <div class="usp-card">
         <div class="num">— I —</div>
         <h3>Listed<br>Monument</h3>
-        <p>Traditional pine-log villa in the grand Zakopane style. One of the region's finest examples of late 19th-century  architecture registered on Poland's National Register of Monuments. Ornate arched windows, fan-carved woodwork, restored with care.</p>
+        <p>Willa Maciejówka is a traditional pine-log villa in the grand Zakopane style. One of the region's finest examples of late 19th-century  architecture registered on Poland's National Register of Monuments. Ornate arched windows, fan-carved woodwork, restored with care.</p>
       </div>
       <div class="usp-card">
         <div class="num">— II —</div>
@@ -501,7 +499,7 @@
         </div>
         <svg class="gf-laurel" viewBox="0 0 24 56" aria-hidden="true"><use href="#laurel-right"/></svg>
       </div>
-      <div class="stat"><div class="num">10<span class="of"> / 10</span></div><span class="lbl">Booking.com</span></div>
+      <div class="stat"><div class="num">9.9<span class="of"> / 10</span></div><span class="lbl">Booking.com</span></div>
     </div>
 
     <div class="reviews-grid">
@@ -594,7 +592,8 @@
     <div class="faq-inner" id="faq-list">
       <div class="faq-item open">
         <button class="faq-q" type="button" onclick="this.closest('.faq-item').classList.toggle('open')"><span>What is the nightly rate?</span><span class="toggle">+</span></button>
-        <div class="faq-a">Our rates vary depending on the season and length of stay. You can check our best available rates via our Booking System. By booking directly with us you save 10%–20% compared with Airbnb and Booking.com.</div>
+        <div class="faq-a">Our rates vary depending on the season and length of stay. Yo
+          u can check our best available rates via our Booking System. By booking directly with us you save 10%–20% compared with Airbnb and Booking.com.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" onclick="this.closest('.faq-item').classList.toggle('open')"><span>What are the check-in and check-out times?</span><span class="toggle">+</span></button>
@@ -783,7 +782,7 @@
       <div>
         <h4>Stay</h4>
         <ul>
-          <li><button type="button" onclick="generateWidgetIdoSellBooking(this)">Book Now</button></li>
+          <li><button type="button" class="js-open-booking">Book Now</button></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
@@ -806,6 +805,98 @@
     </div>
   </div>
 </footer>
+
+<!-- BOOKING MODAL -->
+<div class="booking-modal" id="bookingModal" role="dialog" aria-modal="true" aria-label="Book your stay">
+  <button type="button" class="booking-modal-exit" id="bookingModalClose" aria-label="Close booking">Exit ✕</button>
+  <div class="booking-modal-body wrap">
+    <div class="booking-inner">
+      <div class="booking-intro">
+        <span class="eyebrow">— Book Direct —</span>
+        <h2>Reserve your stay today</h2>
+        <p>Booking directly on our website guarantees you the best available rate.</p>
+      </div>
+      <div class="booking-widget-placeholder" id="lodgify-booking-widget">
+        <!-- Kept inert inside a <template> and only mounted (by main.js) the first time
+             the booking modal is opened — Lodgify's widget script needs to run while its
+             container is actually visible/painted, or its interactive JS never attaches. -->
+        <template id="lodgifyBookingWidgetTemplate">
+          <style>
+            :root {
+              --ldg-bnb-background: #FAF6EE ;
+              --ldg-bnb-border-radius: 0;
+              --ldg-bnb-padding: 14px;
+              --ldg-bnb-input-background: red;
+              --ldg-bnb-button-border-radius: 0px;
+              --ldg-bnb-color-primary: #A91D2A;
+              --ldg-bnb-color-primary-lighter:#7A1520;
+              --ldg-bnb-color-primary-darker: #7A1520;
+              --ldg-bnb-color-primary-contrast: #F5EFDD;
+              --ldg-component-calendar-cell-selection-bg-color: #7A1520;
+              --ldg-component-calendar-cell-selection-color: #FAF6EE;
+              --ldg-component-calendar-cell-selected-bg-color: #A91D2A;
+              --ldg-component-calendar-cell-selected-color: #FAF6EE;
+              --ldg-bnb-font-family: "Jost";
+              --ldg-component-modal-z-index: 9999;
+            }
+            #lodgify-book-now-box {
+              width: 100%;
+              color: darkgray;
+              font-family: var(--serif);
+            }
+          </style>
+          <div
+            id="lodgify-book-now-box"
+            data-rental-id="846257"
+            data-website-id="674194"
+            data-slug="willamaciejowka"
+            data-language-code="en"
+            data-new-tab="true"
+            data-version="stable"
+            data-has-guests-breakdown
+            data-check-in-label='Check-in'
+            data-check-out-label='Check-out'
+            data-guests-label='Guests'
+            data-guests-singular-label='{{NumberOfGuests}} guest'
+            data-guests-plural-label='{{NumberOfGuests}} guests'
+            data-location-input-label='Location'
+            data-total-price-label='Total price:'
+            data-select-dates-to-see-price-label='Select dates to see total price'
+            data-minimum-price-per-night-first-label='From'
+            data-minimum-price-per-night-second-label='per night'
+            data-book-button-label='BOOK NOW'
+            data-guests-breakdown-label='Guests'
+            data-adults-label='{"one":"adult","other":"adults"}'
+            data-adults-description='Ages {minAge} or above'
+            data-children-label='{"one":"child","other":"children"}'
+            data-children-description='Ages {minAge}-{maxAge}'
+            data-children-not-allowed-label='Not suitable for children'
+            data-infants-label='{"one":"infant","other":"infants"}'
+            data-infants-description='Under {maxAge}'
+            data-infants-not-allowed-label='Not suitable for infants'
+            data-pets-label='{"one":"pet","other":"pets"}'
+            data-pets-not-allowed-label='Not allowed'
+            data-done-label='Done'></div>
+          <script src="https://app.lodgify.com/book-now-box/stable/renderBookNowBox.js"></script>
+        </template>
+      </div>
+      <dl class="booking-policy">
+        <div class="booking-policy-item">
+          <dt>Cancellation Policy</dt>
+          <dd>100% of prepayments refunded if cancelled 30 days or more before arrival.</dd>
+        </div>
+        <div class="booking-policy-item">
+          <dt>Payment Schedule</dt>
+          <dd>30% prepayment due at booking. Remaining balance due 48 hours before arrival.</dd>
+        </div>
+        <div class="booking-policy-item">
+          <dt>Payment Options</dt>
+          <dd>Credit card (Visa, Mastercard), Revolut Pay, or bank transfer.</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</div>
 
 <!-- LIGHTBOX OVERLAY (all photos grid) -->
 <div class="lb-overlay" id="lbOverlay">
