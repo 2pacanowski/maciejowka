@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="pl">
 <head>
+<!-- Google Consent Mode v2 defaults: must run before Google Tag Manager -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);
+try{var c=JSON.parse(localStorage.getItem('mc_consent'));if(c&&c.v===1){gtag('consent','update',{analytics_storage:c.analytics?'granted':'denied',ad_storage:c.ads?'granted':'denied',ad_user_data:c.ads?'granted':'denied',ad_personalization:c.ads?'granted':'denied'});}}catch(e){}
+</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -811,6 +818,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="legal">
         <a href="./privacy-pl.html">Prywatność</a>
         <a href="./terms-pl.html">Regulamin</a>
+        <a href="#" class="js-cookie-settings">Ustawienia cookies</a>
       </div>
     </div>
   </div>
@@ -924,6 +932,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="lb-v-counter" id="lbViewerCounter">1 / 34</div>
 </div>
 
+<script src="consent.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

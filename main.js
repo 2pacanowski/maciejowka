@@ -1,3 +1,27 @@
+// ——— CONVERSION TRACKING ———
+// Pushes events to the GTM dataLayer. Kept at the top so it runs on every page,
+// even ones without the elements later sections expect.
+function track(event, params) {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(Object.assign({ event: event }, params || {}));
+}
+
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href^="tel:"], a[href^="mailto:"], a[href*="wa.me"]');
+  if (link) {
+    const href = link.getAttribute('href');
+    track('contact_click', {
+      contact_method: href.startsWith('tel:') ? 'phone' : href.startsWith('mailto:') ? 'email' : 'whatsapp'
+    });
+    return;
+  }
+  // "Book now" inside the Lodgify widget, which sends the visitor on to Lodgify's checkout
+  const widgetBtn = e.target.closest('#lodgify-booking-widget button, #lodgify-booking-widget a');
+  if (widgetBtn && /book|rezerw/i.test(widgetBtn.textContent)) {
+    track('booking_click');
+  }
+}, true);
+
 // ——— NAV SCROLL ———
 const nav = document.querySelector('.nav');
 let navScrollTicking = false;
@@ -185,6 +209,7 @@ form.addEventListener('submit', async e => {
     });
     form.hidden = true;
     formSuccess.classList.add('visible');
+    track('generate_lead', { form_name: 'contact' });
   } catch (_) {
     setLoading(false);
     formErrorMsg.classList.add('visible');
@@ -209,7 +234,10 @@ if (bookingModal) {
     template.remove();
   }
 
-  function openBookingModal() {
+  function openBookingModal(source) {
+    if (!bookingModal.classList.contains('open')) {
+      track('open_booking', { booking_source: source });
+    }
     bookingModal.classList.add('open');
     document.body.classList.add('booking-modal-open');
     mountBookingWidget();
@@ -223,14 +251,17 @@ if (bookingModal) {
   }
 
   document.querySelectorAll('.js-open-booking').forEach(btn => {
-    btn.addEventListener('click', openBookingModal);
+    btn.addEventListener('click', () => {
+      const section = btn.closest('section[id], header, footer');
+      openBookingModal(section ? (section.id || section.tagName.toLowerCase()) : 'page');
+    });
   });
   bookingModalClose.addEventListener('click', closeBookingModal);
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && bookingModal.classList.contains('open')) closeBookingModal();
   });
 
-  if (window.location.hash === '#booking') openBookingModal();
+  if (window.location.hash === '#booking') openBookingModal('url_hash');
 }
 
 // ——— GALLERY LIGHTBOX ———
